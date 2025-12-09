@@ -1,0 +1,83 @@
+[gd_scene load_steps=8 format=3 uid="uid://d5g3x4ugbjuw"]
+
+[ext_resource type="Texture2D" uid="uid://d1dvfocwhjur6" path="res://Mini FX, Items & UI/Mini FX, Items & UI/Common Pick-ups/Coin (16 x 16).png" id="1_l4040"]
+[ext_resource type="Script" uid="uid://nueijehuqg6g" path="res://levels/control.gd" id="1_ysc4d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysc4d"]
+atlas = ExtResource("1_l4040")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vf74"]
+atlas = ExtResource("1_l4040")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lk6mw"]
+atlas = ExtResource("1_l4040")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfi6s"]
+atlas = ExtResource("1_l4040")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sk1mv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysc4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vf74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lk6mw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfi6s")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="hud" type="CanvasLayer"]
+
+[node name="control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ysc4d")
+
+[node name="container" type="MarginContainer" parent="control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="moedas_container" type="HBoxContainer" parent="control/container"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="anim" type="AnimatedSprite2D" parent="control/container/moedas_container"]
+position = Vector2(-10.1563, 18.8125)
+scale = Vector2(1.01953, 0.976563)
+sprite_frames = SubResource("SpriteFrames_sk1mv")
+autoplay = "default"
+frame_progress = 0.361798
+
+[node name="contador_moedas" type="Label" parent="control/container/moedas_container"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 27
+text = "0000"

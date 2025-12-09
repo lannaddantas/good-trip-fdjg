@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxjjgha2fshu3"]
+
+[ext_resource type="PackedScene" path="C:/Users/capro/OneDrive/Documentos/fim.tscn" id="1_v8gvo"]
+[ext_resource type="Script" path="C:/Users/capro/new_gd_script.gd" id="2_o032u"]
+[ext_resource type="PackedScene" uid="uid://dpjpqhsvo25d2" path="res://linha_chegada.tscn" id="3_pqxxy"]
+
+[node name="Fim" type="Node2D"]
+
+[node name="fundo" parent="." instance=ExtResource("1_v8gvo")]
+script = ExtResource("2_o032u")
+
+[node name="Parallax2D" type="Parallax2D" parent="fundo"]
+
+[node name="Sprite2D" type="Sprite2D" parent="fundo/Parallax2D"]
+position = Vector2(-781, -19)
+
+[node name="linha_chegada" parent="." instance=ExtResource("3_pqxxy")]
+position = Vector2(524, -303)

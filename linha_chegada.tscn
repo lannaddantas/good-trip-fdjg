@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dpjpqhsvo25d2"]
+
+[ext_resource type="Script" uid="uid://bbkvofsp7l7v4" path="res://linha_chegada.gd" id="1_63hbw"]
+[ext_resource type="Texture2D" uid="uid://bvb37fcml3uyr" path="res://levels/Imagem sem fundo linha de chegada.png" id="1_w40vb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_63hbw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_w40vb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xntsb"]
+size = Vector2(1446, 182.5)
+
+[node name="linha_chegada" type="Area2D"]
+script = ExtResource("1_63hbw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.25, 1)
+sprite_frames = SubResource("SpriteFrames_63hbw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3, -43)
+shape = SubResource("RectangleShape2D_xntsb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

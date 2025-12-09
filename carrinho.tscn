@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://ba8uph5hk7ta1"]
+
+[ext_resource type="Script" uid="uid://c45tmtss8n6hq" path="res://carrinho.gd" id="1_5fn31"]
+[ext_resource type="Texture2D" uid="uid://d6d32e6dqpkv" path="res://carrinho/1000326390.png" id="1_w3a2d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_roojr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_w3a2d")
+}],
+"loop": true,
+"name": &"carrinho_parado",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3a2d"]
+size = Vector2(31.4383, 44.9874)
+
+[node name="carrinho" type="CharacterBody2D"]
+position = Vector2(630, 383)
+rotation = -1.56328
+scale = Vector2(1.4, 1.4)
+script = ExtResource("1_5fn31")
+metadata/_edit_group_ = true
+
+[node name="anime" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-2.82196e-10, -1.70302e-07)
+rotation = 1.56624
+scale = Vector2(1.9202, 1.59598)
+sprite_frames = SubResource("SpriteFrames_roojr")
+animation = &"carrinho_parado"
+autoplay = "carrinho_parado"
+metadata/_edit_group_ = true
+
+[node name="collisor" type="CollisionShape2D" parent="."]
+position = Vector2(-1.78937, 0.0146746)
+rotation = -1.57485
+shape = SubResource("RectangleShape2D_w3a2d")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(59.2519, -4.73125)
+rotation = -1.27934
+scale = Vector2(1.00956, 0.985888)
+zoom = Vector2(0.95, 0.8)
+limit_left = 0
+limit_right = 1185
+limit_bottom = 670
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="LabelVida" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -11.0
+offset_right = -10.0
+offset_bottom = 37.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 24
